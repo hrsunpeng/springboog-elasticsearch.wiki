@@ -17,14 +17,12 @@
 
 ## **2. 第二步 在application.properties 中添加配置**
 
-`
-#设置端口
+ `#设置端口
 server.port=80
 # 设置 elasticsearch 服务地址
 spring.data.elasticsearch.cluster-nodes=localhost:9300
 # 设置 elasticsearch 连接超时时间
-spring.data.elasticsearch.properties.transport.tcp.connect_timeout=120s
-`
+spring.data.elasticsearch.properties.transport.tcp.connect_timeout=120s`
 
 
 ## **3. 第三步 创建Es 文档类**
