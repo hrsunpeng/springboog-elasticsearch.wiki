@@ -1,35 +1,44 @@
-# **Springboot和Elasticsearch 整合**
+# es
 
-##** 1. 第一步 先再pom.xml中引入Elasticsearch的依赖**
+#### 项目介绍
+Springboot和Elasticsearch 整合
 
- `<!-- Spring Data Elasticsearch 依赖 -->
-		<dependency>
-			<groupId>org.springframework.boot</groupId>
-			<artifactId>spring-boot-starter-data-elasticsearch</artifactId>
-		</dependency>
-		<!-- jna 依赖 -->
-		<dependency>
-			<groupId>net.java.dev.jna</groupId>
-			<artifactId>jna</artifactId>
-			<version>4.3.0</version>
-		</dependency>`
+#### 软件架构
+Springboot
 
 
-## **2. 第二步 在application.properties 中添加配置**
+ **- 1. 第一步骤 配置 pom.xml 加入Elasticsearch 相关的依赖jar** 
 
- `#设置端口
+```
+   <!-- Spring Data Elasticsearch 依赖 -->
+   <dependency>
+	 <groupId>org.springframework.boot</groupId>
+	 <artifactId>spring-boot-starter-data-elasticsearch</artifactId>
+  </dependency>
+  <!-- jna 依赖 -->
+  <dependency>
+	 <groupId>net.java.dev.jna</groupId>
+	 <artifactId>jna</artifactId>
+	 <version>4.3.0</version>
+  </dependency>
+```
+
+ **- 2. 第二步骤 配置 application.properties **  
+
+``` 
+#设置端口
 server.port=80
 # 设置 elasticsearch 服务地址
 spring.data.elasticsearch.cluster-nodes=localhost:9300
 # 设置 elasticsearch 连接超时时间
-spring.data.elasticsearch.properties.transport.tcp.connect_timeout=120s`
+spring.data.elasticsearch.properties.transport.tcp.connect_timeout=120s
+```
 
+ **- 3. 第三步骤 创建 文档类 **  
 
-## **3. 第三步 创建Es 文档类**
+```
+package com.belle.springbootelasticsearch.domain;
 
-
-`
-package com.belle.springboogelasticsearch.domain;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.elasticsearch.annotations.Document;
 
@@ -107,13 +116,15 @@ public class EsBlog  implements Serializable {
     }
 }
 
-`
+```
 
-## **4. 第四步 创建 Es Repository 资源库 接口**
+**- 4. 第四步骤 创建Es Repository 资源库 接口 ** 
+ 
 
-`
-package com.belle.springboogelasticsearch.repository;
-import com.belle.springboogelasticsearch.domain.EsBlog;
+```
+package com.belle.springbootelasticsearch.repository;
+
+import com.belle.springbootelasticsearch.domain.EsBlog;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.elasticsearch.repository.ElasticsearchRepository;
@@ -137,15 +148,17 @@ public interface EsBlogRepository  extends ElasticsearchRepository<EsBlog,String
     Page<EsBlog> findDistinctEsBlogByTitleContainingOrSummaryContainingOrContentContaining(String title, String summary, String content, Pageable pageable);
 
 }
-`
 
-## **5. 创建测试类 SpringboogElasticsearchApplicationTests 用来测试**
 
-`
-package com.belle.springboogelasticsearch;
+```
 
-import com.belle.springboogelasticsearch.domain.EsBlog;
-import com.belle.springboogelasticsearch.repository.EsBlogRepository;
+**- 5. 第五步骤 创建SpringbootElasticsearchApplicationTests 测试类测试 ** 
+
+```
+package com.belle.springbootelasticsearch;
+
+import com.belle.springbootelasticsearch.domain.EsBlog;
+import com.belle.springbootelasticsearch.repository.EsBlogRepository;
 import org.junit.Before;
 import org.junit.Test;
 import org.junit.runner.RunWith;
@@ -158,7 +171,7 @@ import org.springframework.test.context.junit4.SpringRunner;
 
 @RunWith(SpringRunner.class)
 @SpringBootTest
-public class SpringboogElasticsearchApplicationTests {
+public class SpringbootElasticsearchApplicationTests {
 
 	@Autowired
 	private EsBlogRepository esBlogRepository;
@@ -186,22 +199,21 @@ public class SpringboogElasticsearchApplicationTests {
 			System.out.println(blog.toString());
 		}
 	}
+
 }
- 
-`
-**测试结果：**
 
-![](https://images.gitee.com/uploads/images/2018/1128/144118_b27a1af9_766416.png)
+```
 
+**- 6. 第六步骤 查看测试结果 ** 
+![输入图片说明](https://images.gitee.com/uploads/images/2018/1128/151604_24ba8d52_766416.png "测试.png")
 
-## **6. 第六步 测试通过以后 创建 ElasticSearchController**
+**- 7. 第七步骤 创建controller 外部调用接口 ** 
 
+```
+package com.belle.springbootelasticsearch.controller;
 
-`
-package com.belle.springboogelasticsearch.controller;
-
-import com.belle.springboogelasticsearch.domain.EsBlog;
-import com.belle.springboogelasticsearch.repository.EsBlogRepository;
+import com.belle.springbootelasticsearch.domain.EsBlog;
+import com.belle.springbootelasticsearch.repository.EsBlogRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
@@ -240,8 +252,9 @@ public class ElasticSearchController {
     }
 }
 
-`
 
-## **7.第七步 postman 中测试 接口 测试结果：**
+```
 
-![](https://images.gitee.com/uploads/images/2018/1128/144306_bf5a5992_766416.png)
+**- 8. 第八步骤 用Postman 查询调用结果 ** 
+
+![输入图片说明](https://images.gitee.com/uploads/images/2018/1128/151749_c3fc1e90_766416.png "测试1.png")
