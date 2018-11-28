@@ -1,6 +1,8 @@
-# ** Springboot和Elasticsearch 整合**
+# **Springboot和Elasticsearch 整合**
+
 ##** 1. 第一步 先再pom.xml中引入Elasticsearch的依赖**
- ``<!-- Spring Data Elasticsearch 依赖 -->
+
+ `<!-- Spring Data Elasticsearch 依赖 -->
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
 			<artifactId>spring-boot-starter-data-elasticsearch</artifactId>
@@ -10,12 +12,13 @@
 			<groupId>net.java.dev.jna</groupId>
 			<artifactId>jna</artifactId>
 			<version>4.3.0</version>
-		</dependency>``
+		</dependency>`
 
 
 ## **2. 第二步 在application.properties 中添加配置**
 
-`#设置端口
+`
+#设置端口
 server.port=80
 # 设置 elasticsearch 服务地址
 spring.data.elasticsearch.cluster-nodes=localhost:9300
@@ -27,8 +30,8 @@ spring.data.elasticsearch.properties.transport.tcp.connect_timeout=120s
 ## **3. 第三步 创建Es 文档类**
 
 
-`package com.belle.springboogelasticsearch.domain;
-
+`
+package com.belle.springboogelasticsearch.domain;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.elasticsearch.annotations.Document;
 
@@ -105,12 +108,13 @@ public class EsBlog  implements Serializable {
                 '}';
     }
 }
+
 `
 
 ## **4. 第四步 创建 Es Repository 资源库 接口**
 
-`package com.belle.springboogelasticsearch.repository;
-
+`
+package com.belle.springboogelasticsearch.repository;
 import com.belle.springboogelasticsearch.domain.EsBlog;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -139,7 +143,8 @@ public interface EsBlogRepository  extends ElasticsearchRepository<EsBlog,String
 
 ## **5. 创建测试类 SpringboogElasticsearchApplicationTests 用来测试**
 
-`package com.belle.springboogelasticsearch;
+`
+package com.belle.springboogelasticsearch;
 
 import com.belle.springboogelasticsearch.domain.EsBlog;
 import com.belle.springboogelasticsearch.repository.EsBlogRepository;
@@ -183,7 +188,6 @@ public class SpringboogElasticsearchApplicationTests {
 			System.out.println(blog.toString());
 		}
 	}
-
 }
  
 `
@@ -195,7 +199,8 @@ public class SpringboogElasticsearchApplicationTests {
 ## **6. 第六步 测试通过以后 创建 ElasticSearchController**
 
 
-`package com.belle.springboogelasticsearch.controller;
+`
+package com.belle.springboogelasticsearch.controller;
 
 import com.belle.springboogelasticsearch.domain.EsBlog;
 import com.belle.springboogelasticsearch.repository.EsBlogRepository;
@@ -236,6 +241,7 @@ public class ElasticSearchController {
         return  page.getContent();
     }
 }
+
 `
 
 ## **7.第七步 postman 中测试 接口 测试结果：**
